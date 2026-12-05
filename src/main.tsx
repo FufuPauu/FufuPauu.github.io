@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Atom, CircuitBoard, Compass, Copy as CopyIcon, FileText, FlaskConical, Github, GraduationCap, Landmark, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react'
+import { Atom, CircuitBoard, Compass, Copy as CopyIcon, FileText, FlaskConical, Github, GraduationCap, Landmark, Linkedin, Mail, Menu, MessageCircle, Moon, Sun, X } from 'lucide-react'
 import '@fontsource-variable/dm-sans/index.css'
 import '@fontsource/instrument-serif/latin-400.css'
 import '@fontsource/instrument-serif/latin-400-italic.css'
@@ -209,6 +209,7 @@ function Contact({ lang }: { lang: Language }) {
       <div className="contact">
         <SectionTitle eyebrow="Contact" id="contact-heading" title={l('Hablemos', 'Parlem-ne', 'Let’s talk')} lang={lang} />
         <div className="contact-actions">
+          {profile.whatsapp && <LinkButton href={`https://wa.me/${profile.whatsapp}`}><MessageCircle size={17} aria-hidden="true" />{l('Escríbeme por WhatsApp', 'Escriu-me per WhatsApp', 'Message me on WhatsApp')[lang]}</LinkButton>}
           <LinkButton href={profile.github} secondary><Github size={17} aria-hidden="true" />GitHub</LinkButton>
           {profile.linkedin && <LinkButton href={profile.linkedin} secondary><Linkedin size={17} aria-hidden="true" />LinkedIn</LinkButton>}
           {profile.email && <LinkButton href={`mailto:${profile.email}`} secondary><Mail size={17} aria-hidden="true" />{profile.email}</LinkButton>}

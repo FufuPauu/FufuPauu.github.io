@@ -10,6 +10,7 @@ export const profile = {
   github: 'https://github.com/FufuPauu',
   linkedin: '',
   email: '',
+  whatsapp: '34661606756',
   officialCv: '',
   headline: 'Engineering mindset. Investment philosophy. Independent thinking.',
   intro: l(
