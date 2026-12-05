@@ -133,9 +133,9 @@ export const journey: Chapter[] = [
     chapter: l('Donde la ingeniería encuentra las finanzas', 'On l’enginyeria es troba amb les finances', 'Where Engineering Meets Finance'),
     title: l('Construyendo un perfil multidisciplinar', 'Construint un perfil multidisciplinari', 'Building a multidisciplinary profile'),
     body: [l(
-      'Con 20 años, curso tercero de Ingeniería Agroalimentaria mientras continúo desarrollando mi formación financiera de manera independiente. He ampliado mi formación con cursos de ciencia de datos y fundamentos de inversión, además de preparar la acreditación MiFID II y estudiar el nivel I del CFA Program.',
-      'Amb 20 anys, curso tercer d’Enginyeria Agroalimentària mentre continuo formant-me en finances de manera independent. He ampliat els estudis amb cursos de ciència de dades i fonaments d’inversió, i també he preparat l’acreditació MiFID II i estudiat el nivell I del CFA Program.',
-      'At 20, I am in my third year of Agri-food Engineering and continue to study finance independently. I have taken courses in data science and investing fundamentals, prepared for the MiFID II exam and studied the CFA Program Level I curriculum.',
+      'Con 20 años, curso tercero de Ingeniería Agroalimentaria mientras continúo desarrollando mi formación financiera de manera independiente. He ampliado mi formación con cursos de ciencia de datos y fundamentos de inversión. También me presenté al examen MiFID II y empecé a estudiar el temario del nivel I del CFA® Program.',
+      'Amb 20 anys, curso tercer d’Enginyeria Agroalimentària mentre continuo formant-me en finances de manera independent. He ampliat els estudis amb cursos de ciència de dades i fonaments d’inversió. També em vaig presentar a l’examen MiFID II i vaig començar a estudiar el temari del nivell I del CFA® Program.',
+      'At 20, I am in my third year of Agri-food Engineering and continue to study finance independently. I have taken courses in data science and investing fundamentals. I also sat the MiFID II exam and began studying the CFA® Program Level I curriculum.',
     )],
     interests: [
       l('Análisis fundamental', 'Anàlisi fonamental', 'Fundamental analysis'),

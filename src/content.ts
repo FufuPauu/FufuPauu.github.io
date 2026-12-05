@@ -66,11 +66,10 @@ export const experience = {
   ],
 }
 
-export const certifications = [
+export const financialExams = [
   {
-    name: 'CFA Program Level I', institution: 'CFA Institute',
-    status: l('En preparación', 'En preparació', 'In preparation'),
-    description: l('Estudio independiente del temario del nivel I.', 'Estudi independent del temari del nivell I.', 'Independent study of the Level I curriculum.'),
+    name: 'CFA® Program Level I', institution: 'CFA Institute',
+    status: l('Candidato', 'Candidat', 'Candidate'),
   },
   {
     name: 'MiFID II', institution: 'Universidad Carlos III de Madrid',
@@ -78,6 +77,12 @@ export const certifications = [
     description: l('Examen realizado el 4 de diciembre de 2026.', 'Examen realitzat el 4 de desembre de 2026.', 'Exam taken on 4 December 2026.'),
   },
 ]
+
+export const boatingLicence = {
+  title: l('Licencia náutica', 'Llicència nàutica', 'Boating licence'),
+  institution: 'Escola de Navegació de Barcelona',
+  year: 2023,
+}
 
 export const categories = {
   ai: l('Inteligencia artificial', 'Intel·ligència artificial', 'Artificial intelligence'),
@@ -95,17 +100,21 @@ export type Credential = {
   modules: number
   partner?: string
   audiovisual?: boolean
-  diploma?: string
+  diploma?: { pdf: string; preview?: string }
+}
+
+function publishedDiploma(slug: string): NonNullable<Credential['diploma']> {
+  return { pdf: `/diplomas/${slug}.pdf`, preview: `/diplomas/${slug}.webp` }
 }
 
 export const issuer = 'Santander Open Academy'
 export const credentials: Credential[] = [
-  { id: 'chatgpt', title: l('ChatGPT Fundamentals', 'ChatGPT Fundamentals', 'ChatGPT Fundamentals'), category: 'ai', date: '2025-02-10', hours: 8, modules: 2 },
-  { id: 'data-science', title: l('Introduction to Data Science', 'Introduction to Data Science', 'Introduction to Data Science'), category: 'data', date: '2026-02-06', hours: 6, modules: 2, partner: 'IE University' },
-  { id: 'ecommerce', title: l('E-Commerce y gestión comercial', 'Comerç electrònic i gestió comercial', 'E-commerce and commercial management'), category: 'business', date: '2025-02-05', hours: 6, modules: 2, partner: 'IE University' },
-  { id: 'generative-ai', title: l('Generative AI', 'Generative AI', 'Generative AI'), category: 'ai', date: '2025-02-05', hours: 8, modules: 2, partner: 'MIT Professional Education', audiovisual: true },
-  { id: 'google-ai', title: l('Google: Artificial intelligence and productivity', 'Google: Artificial intelligence and productivity', 'Google: Artificial intelligence and productivity'), category: 'ai', date: '2025-03-09', hours: 2, modules: 2, partner: 'Google' },
-  { id: 'investor', title: l('El camino del inversor: método, fundamentos de inversión y riesgo', 'El camí de l’inversor: mètode, fonaments d’inversió i risc', 'The investor’s path: method, investment fundamentals and risk'), category: 'investment', date: '2026-06-11', hours: 8, modules: 2 },
+  { id: 'chatgpt', title: l('ChatGPT Fundamentals', 'ChatGPT Fundamentals', 'ChatGPT Fundamentals'), category: 'ai', date: '2025-02-10', hours: 8, modules: 2, diploma: publishedDiploma('chatgpt-fundamentals') },
+  { id: 'data-science', title: l('Introduction to Data Science', 'Introduction to Data Science', 'Introduction to Data Science'), category: 'data', date: '2026-02-06', hours: 6, modules: 2, partner: 'IE University', diploma: publishedDiploma('introduction-to-data-science') },
+  { id: 'ecommerce', title: l('E-Commerce y gestión comercial', 'Comerç electrònic i gestió comercial', 'E-commerce and commercial management'), category: 'business', date: '2025-02-05', hours: 6, modules: 2, partner: 'IE University', diploma: publishedDiploma('e-commerce-y-gestion-comercial') },
+  { id: 'generative-ai', title: l('Generative AI', 'Generative AI', 'Generative AI'), category: 'ai', date: '2025-02-05', hours: 8, modules: 2, partner: 'MIT Professional Education', audiovisual: true, diploma: publishedDiploma('generative-ai') },
+  { id: 'google-ai', title: l('Google: Artificial intelligence and productivity', 'Google: Artificial intelligence and productivity', 'Google: Artificial intelligence and productivity'), category: 'ai', date: '2025-03-09', hours: 2, modules: 2, partner: 'Google', diploma: publishedDiploma('google-ai-and-productivity') },
+  { id: 'investor', title: l('El camino del inversor: método, fundamentos de inversión y riesgo', 'El camí de l’inversor: mètode, fonaments d’inversió i risc', 'The investor’s path: method, investment fundamentals and risk'), category: 'investment', date: '2026-06-11', hours: 8, modules: 2, diploma: publishedDiploma('el-camino-del-inversor') },
 ]
 
 export const featured = {

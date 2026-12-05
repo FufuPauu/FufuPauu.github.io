@@ -1,5 +1,5 @@
 import { Download, Printer } from 'lucide-react'
-import { certifications, credentials, education, experience, featured, issuer, l, profile, topics, type Language } from './content'
+import { boatingLicence, credentials, education, experience, featured, financialExams, issuer, l, profile, topics, type Language } from './content'
 import { formatDate, SectionTitle } from './ui'
 
 export default function Cv({ lang }: { lang: Language }) {
@@ -29,8 +29,12 @@ export default function Cv({ lang }: { lang: Language }) {
           <div className="cv-item"><strong><a href={featured.url}>{featured.name}</a></strong><p>{featured.description[lang]}</p></div>
         </div>
         <div>
-          <h4>{l('Certificaciones profesionales', 'Certificacions professionals', 'Professional certifications')[lang]}</h4>
-          {certifications.map(item => <div className="cv-item" key={item.name}><strong>{item.name}</strong><span>{item.institution} · {item.status[lang]}</span></div>)}
+          <h4>{l('Exámenes y licencias', 'Exàmens i llicències', 'Exams and licences')[lang]}</h4>
+          {financialExams.map(item => <div className="cv-item" key={item.name}>
+            <strong>{item.name}</strong><span>{item.institution} · {item.status[lang]}</span>
+            {item.description && <span>{item.description[lang]}</span>}
+          </div>)}
+          <div className="cv-item"><strong>{boatingLicence.title[lang]}</strong><span>{boatingLicence.institution} · {boatingLicence.year}</span></div>
           <h4>{l('Formación complementaria', 'Formació complementària', 'Continuing education')[lang]}</h4>
           <p className="cv-issuer">{issuer}</p>
           <ul className="cv-courses">{[...credentials].sort((a, b) => b.date.localeCompare(a.date)).map(item => <li key={item.id}>

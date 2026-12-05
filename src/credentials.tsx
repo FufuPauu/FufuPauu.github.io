@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Award, ChevronDown, Clock3, FileText, GraduationCap, Layers3, Search, X } from 'lucide-react'
-import { categories, certifications, credentials, issuer, l, type Credential, type Language } from './content'
+import { Award, ChevronDown, Clock3, Compass, Download, FileText, GraduationCap, Layers3, Search, X } from 'lucide-react'
+import { boatingLicence, categories, credentials, financialExams, issuer, l, type Credential, type Language } from './content'
 import { common, Count, formatDate, SectionTitle, tilt, untilt } from './ui'
 
 const words = {
-  courses: l('Certificados', 'Certificats', 'Certificates'),
+  courses: l('Cursos certificados', 'Cursos certificats', 'Certified courses'),
   hours: l('Horas', 'Hores', 'Hours'),
   modules: l('Módulos', 'Mòduls', 'Modules'),
   date: l('Fecha', 'Data', 'Date'),
@@ -13,7 +13,8 @@ const words = {
   partner: l('Contenido desarrollado por', 'Contingut desenvolupat per', 'Content developed by'),
   audiovisual: l('Contenido audiovisual desarrollado por', 'Contingut audiovisual desenvolupat per', 'Audiovisual content developed by'),
   diploma: l('Ver diploma', 'Mostra el diploma', 'View certificate'),
-  file: l('Abrir el archivo', 'Obre el fitxer', 'Open file'),
+  file: l('Descargar PDF', 'Descarrega el PDF', 'Download PDF'),
+  publicCopy: l('Copia pública del diploma', 'Còpia pública del diploma', 'Public copy of the certificate'),
   noFile: l('Diploma digital pendiente de incorporar.', 'Diploma digital pendent d’incorporar.', 'Digital certificate file pending.'),
 }
 
@@ -31,16 +32,18 @@ function Diploma({ item, lang, close }: { item: Credential; lang: Language; clos
     ref.current?.showModal()
   }, [])
   if (!item.diploma) return null
-  const isPdf = /\.pdf(?:[?#].*)?$/i.test(item.diploma)
+  const { pdf, preview } = item.diploma
   return <dialog className="diploma-dialog" ref={ref} onClose={close} aria-labelledby="diploma-title">
     <div className="dialog-heading">
       <h3 id="diploma-title">{item.title[lang]}</h3>
-      <form method="dialog"><button className="icon-button" aria-label={common.close[lang]}><X size={20} /></button></form>
+      <form method="dialog"><button className="icon-button" aria-label={common.close[lang]}><X size={20} aria-hidden="true" /></button></form>
     </div>
-    {isPdf
-      ? <iframe title={item.title[lang]} src={item.diploma} />
-      : <img src={item.diploma} alt={item.title[lang]} />}
-    <a className="text-link" href={item.diploma}>{words.file[lang]}</a>
+    {preview
+      ? <img src={preview} alt={`${words.publicCopy[lang]} · ${item.title[lang]}`} />
+      : <iframe title={item.title[lang]} src={pdf} />}
+    <div className="dialog-actions">
+      <a className="button secondary" href={pdf} download><Download size={17} aria-hidden="true" />{words.file[lang]}</a>
+    </div>
   </dialog>
 }
 
@@ -57,14 +60,19 @@ export default function Credentials({ lang }: { lang: Language }) {
   return <section id="credentials" className="section shell" aria-labelledby="credentials-heading">
     <SectionTitle eyebrow="Credentials vault" id="credentials-heading" lang={lang}
       title={l('Formación continua', 'Formació contínua', 'Continuing education')}
-      description={l('Certificaciones profesionales y formación complementaria en inversión, análisis de datos y tecnología.', 'Certificacions professionals i formació complementària en inversió, anàlisi de dades i tecnologia.', 'Professional qualifications and continuing education in investing, data analysis and technology.')} />
-    <h3 className="small-heading">{l('Certificaciones profesionales', 'Certificacions professionals', 'Professional certifications')[lang]}</h3>
+      description={l('Exámenes profesionales, licencias y certificados de cursos en inversión, análisis de datos y tecnología.', 'Exàmens professionals, llicències i certificats de cursos d’inversió, anàlisi de dades i tecnologia.', 'Professional exams, licences and course certificates in investing, data analysis and technology.')} />
+    <h3 className="small-heading">{l('Exámenes profesionales', 'Exàmens professionals', 'Professional exams')[lang]}</h3>
     <div className="credentials-pro">
-      {certifications.map(item => <article className="panel certificate-pro tilt" key={item.name} data-reveal onMouseMove={tilt} onMouseLeave={untilt}>
+      {financialExams.map(item => <article className="panel certificate-pro tilt" key={item.name} data-reveal onMouseMove={tilt} onMouseLeave={untilt}>
         <Award size={23} aria-hidden="true" />
-        <div><h4>{item.name}</h4><p>{item.institution}</p><small>{item.description[lang]}</small></div>
+        <div><h4>{item.name}</h4><p>{item.institution}</p>{item.description && <small>{item.description[lang]}</small>}</div>
         <span className="status-tag current">{item.status[lang]}</span>
       </article>)}
+    </div>
+    <p className="credential-trademark">{l('CFA® es una marca registrada de CFA Institute.', 'CFA® és una marca registrada de CFA Institute.', 'CFA® is a registered trademark owned by CFA Institute.')[lang]}</p>
+    <div className="credential-licence" data-reveal>
+      <Compass size={18} aria-hidden="true" />
+      <p><strong>{boatingLicence.title[lang]}</strong><span> · {boatingLicence.institution} · {boatingLicence.year}</span></p>
     </div>
     <div className="metrics" data-reveal>
       {metrics.map(({ icon: MetricIcon, value, label }) => (

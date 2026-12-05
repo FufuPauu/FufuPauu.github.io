@@ -21,7 +21,7 @@ La aplicación utiliza React, TypeScript y Vite. La escena orbital y las demostr
 | Cambio | Archivo |
 | --- | --- |
 | Presentación, universidad, experiencia, contacto y enlaces del CV | `src/content.ts` |
-| Estado de CFA y MiFID II | `certifications` en `src/content.ts` |
+| Estado de CFA y MiFID II | `financialExams` en `src/content.ts` |
 | Cursos, horas, módulos y diplomas | `credentials` en `src/content.ts` |
 | Capítulos y estado de cada hito | `src/journey.ts` |
 | Proyecto destacado y publicaciones | `featured`, `research.entries` y `articles` en `src/content.ts` |
@@ -31,7 +31,7 @@ La aplicación utiliza React, TypeScript y Vite. La escena orbital y las demostr
 
 El CV web y la versión de impresión comparten los datos de formación, experiencia y proyectos. El menú «Imprimir o guardar como PDF» abre el diálogo de impresión del navegador. Si se facilita un CV oficial, añade el archivo a `public/` y su ruta en `profile.officialCv`.
 
-Para incorporar un diploma, guarda una copia pública en `public/diplomas/` y añade su ruta en `credential.diploma`. Antes de subirlo, elimina números de serie y datos ajenos a la credencial. Los totales se calculan a partir de las entradas.
+Para incorporar un diploma, guarda una copia pública en `public/diplomas/` y añade su ruta en `credential.diploma.pdf`. Si añades una vista previa WebP con el mismo nombre, puedes usar `publishedDiploma` para vincular ambos archivos. Antes de subirlos, elimina números de serie y datos ajenos a la credencial. Los totales se calculan a partir de los certificados de cursos.
 
 Los repositorios públicos se sincronizan desde la API de GitHub sin autenticación. La página conserva una copia local durante 30 minutos y puede mostrar una copia anterior cuando la API no está disponible. Actualiza el proyecto destacado en `src/content.ts` cuando cambie el repositorio principal.
 
