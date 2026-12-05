@@ -17,6 +17,7 @@ import Projects from './projects'
 import Cv from './cv'
 
 const Lab = lazy(() => import('./lab'))
+const whatsappUrl = profile.whatsapp ? `https://wa.me/${profile.whatsapp}` : ''
 type Theme = 'dark' | 'light'
 const modes = ['es', 'ca', 'en'] as const
 const navigation = [
@@ -32,6 +33,7 @@ const t = {
   openMenu: l('Abrir menú', 'Obre el menú', 'Open menu'),
   cv: l('Ver CV', 'Veure CV', 'View CV'),
   lab: l('Explorar el lab', 'Explora el lab', 'Explore the lab'),
+  contact: l('Hablemos', 'Parlem-ne', 'Let’s talk'),
 }
 
 function Header({ lang, setLang, theme, setTheme }: {
@@ -66,6 +68,17 @@ function Header({ lang, setLang, theme, setTheme }: {
   }, [])
 
   const nav = () => navigation.map(item => <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined} onClick={() => setMenu(false)}>{item.copy[lang]}</a>)
+  const preferences = () => <>
+    <label className="language-select">
+      <span className="sr-only">{l('Idioma', 'Idioma', 'Language')[lang]}</span>
+      <select value={lang} onChange={event => setLang(event.target.value as Language)}>
+        <option value="es">ES</option><option value="ca">CA</option><option value="en">EN</option>
+      </select>
+    </label>
+    <button className="icon-button theme-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? l('Activar modo claro', 'Activa el mode clar', 'Switch to light mode')[lang] : l('Activar modo oscuro', 'Activa el mode fosc', 'Switch to dark mode')[lang]}>
+      {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+    </button>
+  </>
 
   return <header className="top" onKeyDown={event => {
     if (event.key === 'Escape' && menu) { setMenu(false); menuButton.current?.focus() }
@@ -75,22 +88,20 @@ function Header({ lang, setLang, theme, setTheme }: {
       <Brand />
       <nav className="top-nav" aria-label={t.menu[lang]}>{nav()}</nav>
       <div className="header-tools">
-        <label className="language-select">
-          <span className="sr-only">{l('Idioma', 'Idioma', 'Language')[lang]}</span>
-          <select value={lang} onChange={event => setLang(event.target.value as Language)}>
-            <option value="es">ES</option><option value="ca">CA</option><option value="en">EN</option>
-          </select>
-        </label>
-        <button className="icon-button theme-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? l('Activar modo claro', 'Activa el mode clar', 'Switch to light mode')[lang] : l('Activar modo oscuro', 'Activa el mode fosc', 'Switch to dark mode')[lang]}>
-          {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-        </button>
+        <div className="header-preferences">{preferences()}</div>
         <a className="header-cv" href="#cv"><FileText size={15} aria-hidden="true" />CV</a>
+        {whatsappUrl && <a className="button primary header-contact" href={whatsappUrl}>
+          <MessageCircle size={16} aria-hidden="true" />{t.contact[lang]}<span className="sr-only"> · WhatsApp</span>
+        </a>}
         <button ref={menuButton} className="icon-button menu-button" aria-label={menu ? common.close[lang] : t.openMenu[lang]} aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu(value => !value)}>
           {menu ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
         </button>
       </div>
     </div>
-    <nav id="mobile-nav" className="mobile-nav shell" hidden={!menu} aria-label={t.menu[lang]}>{nav()}<a href="#cv" onClick={() => setMenu(false)}>{t.cv[lang]}</a></nav>
+    <nav id="mobile-nav" className="mobile-nav shell" hidden={!menu} aria-label={t.menu[lang]}>
+      {nav()}<a href="#cv" onClick={() => setMenu(false)}>{t.cv[lang]}</a>
+      <div className="mobile-preferences">{preferences()}</div>
+    </nav>
     <div className="scroll-track" aria-hidden="true"><div ref={progress} /></div>
   </header>
 }
@@ -207,9 +218,9 @@ function Contact({ lang }: { lang: Language }) {
   return <footer id="contact" className="footer">
     <div className="shell">
       <div className="contact">
-        <SectionTitle eyebrow="Contact" id="contact-heading" title={l('Hablemos', 'Parlem-ne', 'Let’s talk')} lang={lang} />
+        <SectionTitle eyebrow="Contact" id="contact-heading" title={t.contact} lang={lang} />
         <div className="contact-actions">
-          {profile.whatsapp && <LinkButton href={`https://wa.me/${profile.whatsapp}`}><MessageCircle size={17} aria-hidden="true" />{l('Escríbeme por WhatsApp', 'Escriu-me per WhatsApp', 'Message me on WhatsApp')[lang]}</LinkButton>}
+          {whatsappUrl && <LinkButton href={whatsappUrl}><MessageCircle size={17} aria-hidden="true" />{l('Escríbeme por WhatsApp', 'Escriu-me per WhatsApp', 'Message me on WhatsApp')[lang]}</LinkButton>}
           <LinkButton href={profile.github} secondary><Github size={17} aria-hidden="true" />GitHub</LinkButton>
           {profile.linkedin && <LinkButton href={profile.linkedin} secondary><Linkedin size={17} aria-hidden="true" />LinkedIn</LinkButton>}
           {profile.email && <LinkButton href={`mailto:${profile.email}`} secondary><Mail size={17} aria-hidden="true" />{profile.email}</LinkButton>}
