@@ -24,6 +24,8 @@ La aplicación utiliza React, TypeScript y Vite. La escena orbital y las demostr
 | Estado de CFA y MiFID II | `financialExams` en `src/content.ts` |
 | Cursos, horas, módulos y diplomas | `credentials` en `src/content.ts` |
 | Capítulos y estado de cada hito | `src/journey.ts` |
+| Ilustraciones, textos alternativos y retrato | `public/journey/`, `src/journey-media.ts` y `public/about/`. [Prompts de ImageGen](docs/imagenes.md) |
+| Viñetas de «Sobre mí» | `src/about-story.tsx` |
 | Proyecto destacado y publicaciones | `featured`, `research.entries` y `articles` en `src/content.ts` |
 | Copia de respaldo de proyectos públicos | `backup` en `src/projects.tsx` |
 | Textos de interfaz | `l(es, ca, en)` en el componente correspondiente |

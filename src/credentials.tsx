@@ -52,6 +52,34 @@ export default function Credentials({ lang }: { lang: Language }) {
   const [category, setCategory] = useState('all')
   const [sort, setSort] = useState('new')
   const [selected, setSelected] = useState<Credential | null>(null)
+  const [linkedCourse, setLinkedCourse] = useState('')
+
+  useEffect(() => {
+    const showLinkedCourse = () => {
+      const id = location.hash.slice(1)
+      if (!credentials.some(course => id === `course-${course.id}`)) return
+      setQuery('')
+      setCategory('all')
+      setLinkedCourse(id)
+    }
+    showLinkedCourse()
+    addEventListener('hashchange', showLinkedCourse)
+    return () => removeEventListener('hashchange', showLinkedCourse)
+  }, [])
+
+  useEffect(() => {
+    if (!linkedCourse) return
+    const frame = requestAnimationFrame(() => {
+      const item = document.getElementById(linkedCourse)
+      if (item instanceof HTMLDetailsElement) {
+        item.open = true
+        item.scrollIntoView({ behavior: 'instant' })
+      }
+      setLinkedCourse('')
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [linkedCourse])
+
   const shown = credentials.filter(item =>
     (category === 'all' || item.category === category) &&
     normalize([item.title.es, item.title.ca, item.title.en, categories[item.category][lang], issuer, item.partner].join(' ')).includes(normalize(query.trim()))
@@ -96,7 +124,7 @@ export default function Credentials({ lang }: { lang: Language }) {
       </select>
     </div>
     <div className="credential-grid">
-      {shown.map(item => <details className="panel credential" key={item.id}>
+      {shown.map(item => <details className="panel credential" id={`course-${item.id}`} key={item.id}>
         <summary>
           <span className="credential-icon"><FileText size={19} aria-hidden="true" /></span>
           <span className="credential-main"><small>{categories[item.category][lang]}</small><strong>{item.title[lang]}</strong><span>{issuer}</span></span>

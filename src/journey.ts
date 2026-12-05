@@ -1,4 +1,5 @@
 import { l, type Copy } from './content'
+import type { journeyMedia } from './journey-media'
 
 export const statusLabels = {
   done: l('Completado', 'Completat', 'Completed'),
@@ -7,6 +8,7 @@ export const statusLabels = {
 }
 
 interface Chapter {
+  media: keyof typeof journeyMedia
   period: Copy
   title: Copy
   chapter: Copy
@@ -19,7 +21,7 @@ const year = (value: string) => l(value, value, value)
 
 export const journey: Chapter[] = [
   {
-    period: year('2006'), status: 'done',
+    media: '2006-beginning', period: year('2006'), status: 'done',
     chapter: l('El comienzo', 'El començament', 'The Beginning'),
     title: l('El inicio de una historia', 'L’inici d’una història', 'The start of a story'),
     body: [l(
@@ -29,7 +31,7 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: l('Infancia y adolescencia', 'Infància i adolescència', 'Childhood & adolescence'), status: 'done',
+    media: 'building-character', period: l('Infancia y adolescencia', 'Infància i adolescència', 'Childhood & adolescence'), status: 'done',
     chapter: l('Forjar el carácter', 'Forjar el caràcter', 'Building Character'),
     title: l('Disciplina, responsabilidad y perseverancia', 'Disciplina, responsabilitat i perseverança', 'Discipline, responsibility and perseverance'),
     body: [l(
@@ -43,7 +45,7 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: year('2018–2022'), status: 'done',
+    media: 'academic-foundations', period: year('2018–2022'), status: 'done',
     chapter: l('Construir las bases', 'Construir les bases', 'Building the Foundations'),
     title: l('Educación y pensamiento crítico', 'Educació i pensament crític', 'Education and critical thinking'),
     body: [l(
@@ -53,7 +55,7 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: year('2022'), status: 'done',
+    media: 'discovering-finance', period: year('2022'), status: 'done',
     chapter: l('Descubrir el mundo de las finanzas', 'Descobrir el món de les finances', 'Discovering the World of Finance'),
     title: l('El descubrimiento de los mercados financieros', 'El descobriment dels mercats financers', 'Discovering financial markets'),
     body: [l(
@@ -67,7 +69,7 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: year('2022–2024'), status: 'done',
+    media: 'scientific-mindset', period: year('2022–2024'), status: 'done',
     chapter: l('Desarrollar una mentalidad científica', 'Desenvolupar una mentalitat científica', 'Developing a Scientific Mindset'),
     title: l('Bachillerato científico', 'Batxillerat científic', 'Science Baccalaureate'),
     body: [l(
@@ -77,7 +79,7 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: year('2023'), status: 'done',
+    media: 'navigation', period: year('2023'), status: 'done',
     chapter: l('Explorar nuevos horizontes', 'Explorar nous horitzons', 'Exploring New Horizons'),
     title: l('Navegación y autonomía', 'Navegació i autonomia', 'Sailing and independence'),
     body: [l(
@@ -87,7 +89,7 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: year('2024'), status: 'current',
+    media: 'engineering', period: year('2024'), status: 'current',
     chapter: l('Formarme como ingeniero', 'Formar-me com a enginyer', 'Becoming an Engineer'),
     title: l('Universitat de Girona', 'Universitat de Girona', 'Universitat de Girona'),
     body: [l(
@@ -101,7 +103,7 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: l('Experiencia profesional', 'Experiència professional', 'Professional experience'), status: 'done',
+    media: 'real-business', period: l('Experiencia profesional', 'Experiència professional', 'Professional experience'), status: 'done',
     chapter: l('Aprender de un negocio real', 'Aprendre d’un negoci real', 'Learning from Real Business'),
     title: l('Del conocimiento a la práctica', 'Del coneixement a la pràctica', 'Putting knowledge into practice'),
     body: [l(
@@ -115,7 +117,7 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: year('2025'), status: 'done',
+    media: 'technology', period: year('2025'), status: 'done',
     chapter: l('Incorporar la tecnología', 'Incorporar la tecnologia', 'Embracing Technology'),
     title: l('Inteligencia artificial y transformación digital', 'Intel·ligència artificial i transformació digital', 'AI and digital transformation'),
     body: [l(
@@ -129,7 +131,7 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: year('2026'), status: 'current',
+    media: 'engineering-and-finance', period: year('2026'), status: 'current',
     chapter: l('Donde la ingeniería encuentra las finanzas', 'On l’enginyeria es troba amb les finances', 'Where Engineering Meets Finance'),
     title: l('Construyendo un perfil multidisciplinar', 'Construint un perfil multidisciplinari', 'Building a multidisciplinary profile'),
     body: [l(
@@ -151,7 +153,7 @@ export const journey: Chapter[] = [
     ],
   },
   {
-    period: year('2026'), status: 'current',
+    media: 'finding-alpha', period: year('2026'), status: 'current',
     chapter: l('Construir y aprender', 'Construir i aprendre', 'Building, Not Just Learning'),
     title: l('De las ideas a los proyectos', 'De les idees als projectes', 'From ideas to projects'),
     body: [l(
@@ -165,7 +167,17 @@ export const journey: Chapter[] = [
     )],
   },
   {
-    period: l('2027 en adelante', 'A partir de 2027', '2027 and beyond'), status: 'future',
+    media: 'paragliding', period: l('Actualidad', 'Actualitat', 'Present'), status: 'current',
+    chapter: l('Parapente', 'Parapent', 'Paragliding'),
+    title: l('Autonomía en vuelo', 'Autonomia en vol', 'Flying independently'),
+    body: [l(
+      'Practico parapente y ya tengo autonomía en vuelo. Volar en montaña me gusta por la atención que exige a las condiciones, al terreno y a las decisiones de cada momento.',
+      'Practico el parapent i ja tinc autonomia en vol. M’agrada volar a la muntanya per l’atenció que exigeix a les condicions, al terreny i a les decisions de cada moment.',
+      'I paraglide and can now fly independently. I enjoy mountain flying for the attention it demands to conditions, terrain and decisions in the moment.',
+    )],
+  },
+  {
+    media: 'next-chapter', period: l('2027 en adelante', 'A partir de 2027', '2027 and beyond'), status: 'future',
     chapter: l('El próximo capítulo', 'El proper capítol', 'The Next Chapter'),
     title: l('Una trayectoria por construir', 'Una trajectòria per construir', 'A path still taking shape'),
     body: [l(

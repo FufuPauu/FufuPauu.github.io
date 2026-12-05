@@ -33,6 +33,7 @@ export const topics = [
   l('Gestión de activos', 'Gestió d’actius', 'Asset management'),
   l('Riesgo y finanzas cuantitativas', 'Risc i finances quantitatives', 'Risk & quantitative finance'),
   l('Ingeniería y tecnología', 'Enginyeria i tecnologia', 'Engineering & technology'),
+  l('Ciencia de datos', 'Ciència de dades', 'Data science'),
   l('Economía y filosofía', 'Economia i filosofia', 'Economics & philosophy'),
 ]
 

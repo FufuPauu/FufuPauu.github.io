@@ -10,6 +10,7 @@ import { articles, education, l, profile, research, topics, type Copy, type Lang
 import { statusLabels } from './journey'
 import { Brand, common, getPreference, LinkButton, SectionTitle, setPreference, useVisible } from './ui'
 import Scene from './scene'
+import AboutStory from './about-story'
 import Journey from './journey-view'
 import Credentials from './credentials'
 import Projects from './projects'
@@ -135,11 +136,9 @@ function Hero({ lang }: { lang: Language }) {
 
 function About({ lang }: { lang: Language }) {
   return <section className="section shell" id="about" aria-labelledby="about-heading">
-    <div className="about-layout">
-      <SectionTitle lang={lang} eyebrow="Who I am" id="about-heading"
-        title={l('Entre la ingeniería y el capital', 'Entre l’enginyeria i el capital', 'Where engineering meets capital')} />
-      <div className="prose" data-reveal="right">{profile.bio.map(paragraph => <p key={paragraph.en}>{paragraph[lang]}</p>)}</div>
-    </div>
+    <SectionTitle lang={lang} eyebrow="Who I am" id="about-heading"
+      title={l('Entre la ingeniería y el capital', 'Entre l’enginyeria i el capital', 'Where engineering meets capital')} />
+    <AboutStory lang={lang} />
     <blockquote className="about-quote" data-reveal><span aria-hidden="true">“</span>{profile.quote[lang]}</blockquote>
     <ul className="tags interest-tags" data-reveal>{topics.map(item => <li key={item.en}>{item[lang]}</li>)}</ul>
   </section>
