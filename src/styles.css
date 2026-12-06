@@ -370,7 +370,7 @@ summary { cursor: pointer; }
 .cv-columns h4:first-child { margin-top: 0; }
 .cv-item { display: grid; gap: 3px; margin: 0 0 9px; }
 .cv-item strong { color: var(--foreground); }
-.cv-item > span, .cv-issuer, .cv-courses span { font-size: .85rem; }
+.cv-item > span, .cv-courses span { font-size: .85rem; }
 .cv-item ul, .cv-courses { padding-left: 1.15em; line-height: 1.5; }
 .cv-courses li { margin: 3px 0; }
 .cv-item p { line-height: 1.45; }

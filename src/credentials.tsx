@@ -4,7 +4,7 @@ import { boatingLicence, categories, credentials, financialExams, issuer, l, typ
 import { common, Count, formatDate, SectionTitle, tilt, untilt } from './ui'
 
 const words = {
-  courses: l('Cursos certificados', 'Cursos certificats', 'Certified courses'),
+  certificates: l('Certificados de formación', 'Certificats de formació', 'Training certificates'),
   hours: l('Horas', 'Hores', 'Hours'),
   modules: l('Módulos', 'Mòduls', 'Modules'),
   date: l('Fecha', 'Data', 'Date'),
@@ -18,9 +18,12 @@ const words = {
   noFile: l('Diploma digital pendiente de incorporar.', 'Diploma digital pendent d’incorporar.', 'Digital certificate file pending.'),
 }
 
-const totals = credentials.reduce((sum, item) => ({ hours: sum.hours + item.hours, modules: sum.modules + item.modules }), { hours: 0, modules: 0 })
+const totals = credentials.reduce((sum, item) => ({
+  hours: sum.hours + (item.hours ?? 0),
+  modules: sum.modules + (item.modules ?? 0),
+}), { hours: 0, modules: 0 })
 const metrics = [
-  { icon: GraduationCap, value: credentials.length, label: words.courses },
+  { icon: GraduationCap, value: credentials.length, label: words.certificates },
   { icon: Clock3, value: totals.hours, label: words.hours },
   { icon: Layers3, value: totals.modules, label: words.modules },
 ]
@@ -82,7 +85,7 @@ export default function Credentials({ lang }: { lang: Language }) {
 
   const shown = credentials.filter(item =>
     (category === 'all' || item.category === category) &&
-    normalize([item.title.es, item.title.ca, item.title.en, categories[item.category][lang], issuer, item.partner].join(' ')).includes(normalize(query.trim()))
+    normalize([item.title.es, item.title.ca, item.title.en, categories[item.category][lang], item.issuer ?? issuer, item.partner].join(' ')).includes(normalize(query.trim()))
   ).sort((a, b) => sort === 'new' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date))
 
   return <section id="credentials" className="section shell" aria-labelledby="credentials-heading">
@@ -127,11 +130,15 @@ export default function Credentials({ lang }: { lang: Language }) {
       {shown.map(item => <details className="panel credential" id={`course-${item.id}`} key={item.id}>
         <summary>
           <span className="credential-icon"><FileText size={19} aria-hidden="true" /></span>
-          <span className="credential-main"><small>{categories[item.category][lang]}</small><strong>{item.title[lang]}</strong><span>{issuer}</span></span>
+          <span className="credential-main"><small>{categories[item.category][lang]}</small><strong>{item.title[lang]}</strong><span>{item.issuer ?? issuer}</span></span>
           <ChevronDown className="details-chevron" size={17} aria-hidden="true" />
         </summary>
         <div className="credential-body">
-          <dl><div><dt>{words.date[lang]}</dt><dd><time dateTime={item.date}>{formatDate(item.date, lang)}</time></dd></div><div><dt>{words.hours[lang]}</dt><dd>{item.hours}</dd></div><div><dt>{words.modules[lang]}</dt><dd>{item.modules}</dd></div></dl>
+          <dl>
+            <div><dt>{words.date[lang]}</dt><dd><time dateTime={item.date}>{formatDate(item.date, lang)}</time></dd></div>
+            {item.hours !== undefined && <div><dt>{words.hours[lang]}</dt><dd>{item.hours}</dd></div>}
+            {item.modules !== undefined && <div><dt>{words.modules[lang]}</dt><dd>{item.modules}</dd></div>}
+          </dl>
           {item.partner && <p>{(item.audiovisual ? words.audiovisual : words.partner)[lang]} {item.partner}.</p>}
           {item.diploma ? <button className="button secondary" onClick={() => setSelected(item)}>{words.diploma[lang]}</button> : <p className="muted">{words.noFile[lang]}</p>}
         </div>

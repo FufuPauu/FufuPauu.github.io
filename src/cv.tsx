@@ -36,9 +36,8 @@ export default function Cv({ lang }: { lang: Language }) {
           </div>)}
           <div className="cv-item"><strong>{boatingLicence.title[lang]}</strong><span>{boatingLicence.institution} · {boatingLicence.year}</span></div>
           <h4>{l('Formación complementaria', 'Formació complementària', 'Continuing education')[lang]}</h4>
-          <p className="cv-issuer">{issuer}</p>
           <ul className="cv-courses">{[...credentials].sort((a, b) => b.date.localeCompare(a.date)).map(item => <li key={item.id}>
-            {item.title[lang]} <span>· {item.hours} h · {formatDate(item.date, lang)}</span>
+            {item.title[lang]} <span>· {item.issuer ?? issuer}{item.hours !== undefined && ` · ${item.hours} h`} · {formatDate(item.date, lang)}</span>
           </li>)}</ul>
           <h4>{l('Intereses', 'Interessos', 'Interests')[lang]}</h4>
           <p>{topics.map(item => item[lang]).join(' · ')}</p>

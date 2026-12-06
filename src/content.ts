@@ -90,6 +90,7 @@ export const categories = {
   ai: l('Inteligencia artificial', 'Intel·ligència artificial', 'Artificial intelligence'),
   data: l('Ciencia de datos', 'Ciència de dades', 'Data science'),
   business: l('Negocio', 'Negoci', 'Business'),
+  finance: l('Finanzas', 'Finances', 'Finance'),
   investment: l('Inversión', 'Inversió', 'Investing'),
 }
 
@@ -98,8 +99,9 @@ export type Credential = {
   title: Copy
   category: keyof typeof categories
   date: string
-  hours: number
-  modules: number
+  hours?: number
+  modules?: number
+  issuer?: string
   partner?: string
   audiovisual?: boolean
   diploma?: { pdf: string; preview?: string }
@@ -117,6 +119,13 @@ export const credentials: Credential[] = [
   { id: 'generative-ai', title: l('Generative AI', 'Generative AI', 'Generative AI'), category: 'ai', date: '2025-02-05', hours: 8, modules: 2, partner: 'MIT Professional Education', audiovisual: true, diploma: publishedDiploma('generative-ai') },
   { id: 'google-ai', title: l('Google: Artificial intelligence and productivity', 'Google: Artificial intelligence and productivity', 'Google: Artificial intelligence and productivity'), category: 'ai', date: '2025-03-09', hours: 2, modules: 2, partner: 'Google', diploma: publishedDiploma('google-ai-and-productivity') },
   { id: 'investor', title: l('El camino del inversor: método, fundamentos de inversión y riesgo', 'El camí de l’inversor: mètode, fonaments d’inversió i risc', 'The investor’s path: method, investment fundamentals and risk'), category: 'investment', date: '2026-06-11', hours: 8, modules: 2, diploma: publishedDiploma('el-camino-del-inversor') },
+  { id: 'careers-in-finance', title: l('Careers in Finance', 'Careers in Finance', 'Careers in Finance'), category: 'finance', date: '2026-12-06', issuer: 'Corporate Finance Institute', diploma: publishedDiploma('careers-in-finance') },
+  {
+    id: 'bank-of-america-global-markets',
+    title: l('Global Markets Sales and Trading Analyst Job Simulation', 'Global Markets Sales and Trading Analyst Job Simulation', 'Global Markets Sales and Trading Analyst Job Simulation'),
+    category: 'finance', date: '2026-12-06', issuer: 'Bank of America · Forage',
+    diploma: publishedDiploma('bank-of-america-global-markets'),
+  },
 ]
 
 export const featured = {
